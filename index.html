@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+    <link rel="stylesheet" href="style.css">
+
+    <script type="text/babel">
+
+        const Nav = ({ children }) => (
+            <div className="nav-item">
+                <a href="#">{children}</a>
+            </div>
+        );
+
+        const Header = () => (
+            <div id="myheader">
+                <div className="header-left">Logo</div>
+                <div className="header-center">Header</div>
+                <div className="header-right">
+                    <Nav>MenuOne</Nav>
+                    <Nav>MenuTwo</Nav>
+                    <Nav>MenuThree</Nav>
+                </div>
+            </div>
+        );
+
+        const LeftMenu = () => (
+            <div id="leftmenu">
+                <ul>
+                    <li>1</li>
+                    <li>2</li>
+                    <li>3</li>
+                    <li>4</li>
+                    <li>5</li>
+                </ul>
+            </div>
+        );
+
+        const CategoryItem = (props) => (
+            <div className="category-item">
+                {props.img && <img src={props.img} alt="" />}
+                <h3>{props.title}</h3>
+                <p>{props.text}</p>
+            </div>
+        );
+
+        const Main = (props) => (
+            <div id="main">{props.children}</div>
+        );
+    </script>
+
+
+</head>
+
+<body>
+
+    <div id="root"></div>
+
+    <script type="text/babel">
+
+        const items = [
+            { title: 'Teddy Bear', img: 'https://upload.wikimedia.org/wikipedia/commons/thumb/d/d8/Teddy_bear_early_1900s_-_Smithsonian_Museum_of_Natural_History.jpg/500px-Teddy_bear_early_1900s_-_Smithsonian_Museum_of_Natural_History.jpg' },
+            { title: 'Mobile Tel', img: 'https://upload.wikimedia.org/wikipedia/commons/thumb/7/78/Nokia_3310_Blue_R7309170_%28retouch%29.png/250px-Nokia_3310_Blue_R7309170_%28retouch%29.png' },
+
+        ];
+
+        ReactDOM.createRoot(document.getElementById("root")).render(
+            <div>
+                <Header />
+
+                <div id="page">
+                    <LeftMenu />
+
+                    <Main>
+                        <div id="content">
+                            {items.map((it, i) => (
+                                <CategoryItem key={i} title={it.title} text={'short desc'} img={it.img} />
+                            ))}
+                        </div>
+                    </Main>
+                </div>
+            </div>
+        );
+    </script>
+
+</body>
+
+</html>
